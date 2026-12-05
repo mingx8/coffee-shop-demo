@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鷺巷咖啡</title>
+<meta name="description" content="鷺巷咖啡｜台南老屋裡的自家烘焙咖啡館。手沖單品、義式咖啡與手作甜點。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop, warm and unhurried; a page a café owner would proudly send to customers
+   IDEA a Tainan old-house café front: red brick wall, turquoise iron window grille, terrazzo floor
+   PICTURE a wide illustrated shopfront: arched grille window glowing warm, cup and cake on the sill, hanging wooden sign
+   COLOUR old-window turquoise leads, brick red supports, egg-yolk tile yellow as accent, white ground
+   TYPE Noto Serif TC 900 like a painted signboard + Noto Sans TC for text
+   LAYOUT turquoise hero with name across the top and the shopfront full-bleed beneath; menu in two columns; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15110f);
+--ink:light-dark(#22170f,#f2ebe4);
+--soft:light-dark(#5f4f45,#c4b6aa);
+--panel:light-dark(#f5f0ea,#211a16);
+--line:light-dark(#e3d8cc,#3a2f29);
+--teal:light-dark(#1f7a71,#175d56);
+--teal-ink:#ffffff;
+--brick:light-dark(#a33d2b,#8e3424);
+--yolk:#f2b02e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.15;letter-spacing:.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);max-width:34em;margin-top:12px}
+.nw{white-space:nowrap}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:var(--teal);color:var(--teal-ink);border-bottom:1px solid rgba(255,255,255,.15)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;letter-spacing:.08em}
+.brand svg{width:34px;height:34px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:0 4px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-weight:500;border-radius:8px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.14)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--teal);color:var(--teal-ink)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:clamp(24px,3vw,40px)}
+.hero h1{font-size:clamp(44px,8vw,92px);font-weight:900;letter-spacing:.06em}
+.hero h1 small{display:block;font:500 clamp(15px,1.6vw,18px)/1.4 "Noto Sans TC",sans-serif;letter-spacing:.2em;opacity:.85;margin-top:12px}
+.hero .say{font-size:clamp(17px,1.8vw,20px);line-height:1.7;max-width:22em}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.18);font-weight:500}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--yolk);flex:none}
+.status.closed i{background:#c9c2bb}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+.btn.solid{background:var(--yolk);border-color:var(--yolk);color:#2a1a08}
+.btn.solid:hover{filter:brightness(1.06)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.scene{display:block;width:100%;height:clamp(240px,36vw,440px)}
+.steam path{animation:rise 4s ease-in-out infinite;opacity:.0}
+.steam path:nth-child(2){animation-delay:1.3s}
+.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}35%{opacity:.75}100%{opacity:0;transform:translateY(-26px)}}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.6}html{scroll-behavior:auto}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.about p+p{margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fact{background:var(--panel);border-radius:14px;padding:18px}
+.fact b{display:block;font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;color:var(--brick);line-height:1.2}
+.fact span{color:var(--soft);font-size:15px}
+
+/* signature */
+.sig{background:var(--brick);color:#fff}
+.sig .lead{color:rgba(255,255,255,.82)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.card{background:rgba(0,0,0,.16);border-radius:18px;padding:20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.card svg{width:72px;height:88px}
+.card h3{font-size:19px}
+.card p{font-size:15px;opacity:.88;margin-top:4px}
+.card .p{font-weight:700;color:var(--yolk);margin-top:6px}
+
+/* menu */
+.menu .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;margin-top:28px}
+.cat h3{display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-top:20px}
+.cat h3 small{font:400 14px "Noto Sans TC",sans-serif;color:var(--soft)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item b{font-weight:700}
+.item em{font-style:normal;font-size:14px;color:var(--soft);grid-column:1}
+.item .pr{grid-row:1;grid-column:2;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#2a1a08;background:var(--yolk);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.note{margin-top:20px;font-size:14px;color:var(--soft)}
+
+/* visit */
+.visit{background:var(--panel)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:stretch}
+.hours{width:100%;border-collapse:collapse;margin-top:20px}
+.hours td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.today td{background:color-mix(in srgb,var(--yolk) 28%,transparent);font-weight:700}
+.addr{margin-top:22px;display:grid;gap:10px}
+.addr div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px}
+.addr dt,.addr .k{color:var(--soft)}
+.map{position:relative;border-radius:18px;overflow:hidden;min-height:340px;background:light-dark(#e9efe9,#1d2522)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .cap{position:absolute;left:14px;bottom:14px;right:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+
+/* contact */
+.contact{background:var(--teal);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 56px;align-items:center}
+.contact .lead{color:rgba(255,255,255,.85)}
+.chans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chan{background:rgba(0,0,0,.16);border-radius:14px;padding:14px 18px}
+.chan span{display:block;font-size:14px;opacity:.8}
+.chan b{font-size:18px;overflow-wrap:anywhere}
+
+footer{background:#1b1310;color:#d8cbc0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer b{color:#fff;font-family:"Noto Serif TC",serif;letter-spacing:.08em;font-size:16px}
+
+@media(max-width:820px){
+.cards{grid-template-columns:minmax(0,1fr)}
+.menu .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+.hero .top,.about .wrap,.visit .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.links a{padding:0 8px;font-size:15px}
+}
+@media(max-width:420px){.chans,.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="鷺巷咖啡 回到頂端">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f2b02e"/><path d="M11 23c4-1 7-5 8-10 1 4 3 6 6 6l4-3-1 4c-2 3-6 5-11 5-2 0-4-1-6-2z" fill="#1f3b37"/><path d="M19 27l-1 6m4-6l1 6" stroke="#1f3b37" stroke-width="1.6" stroke-linecap="round"/></svg>
+      鷺巷咖啡
+    </a>
+    <nav class="links" aria-label="主要選單">
+      <a href="#about">關於</a><a href="#menu">菜單</a><a href="#visit">位置</a><a href="#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="band wrap top" style="padding-bottom:clamp(24px,3vw,40px)">
+    <div>
+      <h1>鷺巷咖啡<small>EGRET LANE COFFEE · 台南中西區</small></h1>
+    </div>
+    <div>
+      <p class="say">藏在老街巷裡的自家烘焙咖啡館。一杯手沖、一塊磅蛋糕，在磨石子地板和鐵窗花下，慢慢坐一個下午。</p>
+      <p class="status" id="status"><i></i><span id="statusText">週二至週日營業</span></p>
+      <div class="btns">
+        <a class="btn solid" href="#menu">看菜單</a>
+        <a class="btn ghost" href="#visit">怎麼來</a>
+      </div>
+    </div>
+  </div>
+
+  <svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="紅磚老屋的拱形鐵窗花窗台上，放著一杯冒著熱氣的咖啡和一塊蛋糕">
+    <defs>
+      <pattern id="brick" width="64" height="28" patternUnits="userSpaceOnUse">
+        <rect width="64" height="28" fill="#a33d2b"/>
+        <rect x="1" y="1" width="62" height="12" rx="1.5" fill="#b0472f"/>
+        <rect x="-31" y="15" width="62" height="12" rx="1.5" fill="#9c3a28"/>
+        <rect x="33" y="15" width="62" height="12" rx="1.5" fill="#a9432e"/>
+      </pattern>
+      <pattern id="terrazzo" width="60" height="40" patternUnits="userSpaceOnUse">
+        <rect width="60" height="40" fill="#cfc7bc"/>
+        <circle cx="8" cy="9" r="2.4" fill="#9e958a"/><circle cx="30" cy="22" r="1.8" fill="#7c8f87"/><circle cx="48" cy="8" r="2" fill="#b9806a"/><circle cx="18" cy="31" r="1.5" fill="#fff"/><circle cx="52" cy="32" r="2.2" fill="#9e958a"/><circle cx="39" cy="5" r="1.2" fill="#fff"/>
+      </pattern>
+      <pattern id="grille" width="60" height="60" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#e8f4f1" stroke-width="3">
+          <circle cx="30" cy="30" r="13"/>
+          <path d="M30 0v17M30 43v17M0 30h17M43 30h17"/>
+          <path d="M30 17l13 13-13 13-13-13z" stroke-width="2"/>
+        </g>
+      </pattern>
+      <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f0a33c"/>
+      </linearGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#6b4129"/><stop offset="1" stop-color="#83533a"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="1200" height="440" fill="url(#brick)"/>
+    <rect width="1200" height="440" fill="#000" opacity=".06"/>
+    <!-- window -->
+    <g transform="translate(360 40)">
+      <path d="M-22 330V150a172 172 0 0 1 344 0v180z" fill="#3c2a22" opacity=".35" transform="translate(10 10)"/>
+      <path d="M-22 330V150a172 172 0 0 1 344 0v180z" fill="#1f7a71"/>
+      <path d="M0 320V150a150 150 0 0 1 300 0v170z" fill="url(#glow)"/>
+      <!-- warm interior: shelves & lamp -->
+      <path d="M150 0v58" stroke="#5a3b28" stroke-width="3"/>
+      <path d="M118 88q32-36 64 0z" fill="#2c1d16"/>
+      <ellipse cx="150" cy="92" rx="38" ry="8" fill="#fff3c9" opacity=".7"/>
+      <rect x="22" y="200" width="256" height="8" fill="#9a5c33" opacity=".55"/>
+      <g fill="#7a4a2c" opacity=".55"><rect x="40" y="168" width="22" height="32" rx="3"/><rect x="70" y="176" width="18" height="24" rx="3"/><rect x="220" y="164" width="24" height="36" rx="3"/><circle cx="190" cy="186" r="14"/></g>
+      <path d="M0 320V150a150 150 0 0 1 300 0v170z" fill="url(#grille)" opacity=".9"/>
+      <path d="M0 320V150a150 150 0 0 1 300 0v170z" fill="none" stroke="#165e57" stroke-width="10"/>
+      <path d="M150 0v320M0 150h300" stroke="#165e57" stroke-width="7"/>
+      <path d="M14 140a138 138 0 0 1 60-104" fill="none" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/>
+      <!-- sill -->
+      <rect x="-40" y="318" width="380" height="20" rx="3" fill="#d9d1c6"/>
+      <rect x="-40" y="334" width="380" height="10" fill="#a89e92"/>
+    </g>
+
+    <!-- plant on sill -->
+    <g transform="translate(372 270)">
+      <path d="M18 44q-30-30-6-64q12 24 0 40q18-34 40-36q-8 34-30 46q30-22 46-10q-22 16-48 24z" fill="#4e8a4a"/>
+      <path d="M20 46q-12-26 10-50" stroke="#3a6d37" stroke-width="3" fill="none"/>
+      <path d="M2 44h40l-6 44h-28z" fill="#c9734f"/><rect x="0" y="40" width="44" height="8" rx="2" fill="#b4623f"/>
+    </g>
+
+    <!-- cup & saucer -->
+    <g transform="translate(490 250)">
+      <ellipse cx="62" cy="112" rx="78" ry="14" fill="#000" opacity=".18"/>
+      <ellipse cx="62" cy="104" rx="74" ry="14" fill="#eef0ec"/>
+      <ellipse cx="62" cy="101" rx="54" ry="8" fill="#d7dbd5"/>
+      <path d="M118 46q38 0 34 28t-38 22" fill="none" stroke="#f6f7f3" stroke-width="12"/>
+      <path d="M118 46q38 0 34 28t-38 22" fill="none" stroke="#d7dbd5" stroke-width="4" transform="translate(2 2)"/>
+      <path d="M8 34h108l-8 52q-4 18-46 18t-46-18z" fill="#f6f7f3"/>
+      <path d="M90 34h26l-8 52q-3 14-26 17q12-6 14-22z" fill="#d9ddd7"/>
+      <ellipse cx="62" cy="34" rx="54" ry="10" fill="#f6f7f3"/>
+      <ellipse cx="62" cy="35" rx="47" ry="7" fill="#5a321c"/>
+      <path d="M44 34q18-6 34 0" stroke="#c48a5a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M8 60h108" stroke="#1f7a71" stroke-width="5" opacity=".9"/>
+      <g class="steam" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round">
+        <path d="M44 18q-12-18 0-34t0-34"/>
+        <path d="M64 14q-12-18 0-34t0-34"/>
+        <path d="M84 18q-12-18 0-34t0-34"/>
+      </g>
+    </g>
+
+    <!-- cake -->
+    <g transform="translate(626 300)">
+      <ellipse cx="44" cy="56" rx="54" ry="10" fill="#000" opacity=".16"/>
+      <ellipse cx="44" cy="52" rx="52" ry="10" fill="#f6f7f3"/>
+      <path d="M8 46V20l64-14v40z" fill="#e7b169"/>
+      <path d="M72 6v40l12-4V10z" fill="#c98a45"/>
+      <path d="M8 20l64-14 12 4-62 14z" fill="#f2b02e"/>
+      <path d="M8 30l64-12" stroke="#c98a45" stroke-width="2"/>
+    </g>
+
+    <!-- hanging sign -->
+    <g transform="translate(860 30)">
+      <path d="M0 0h150" stroke="#2b2019" stroke-width="8" stroke-linecap="round"/>
+      <path d="M40 0v34M110 0v34" stroke="#2b2019" stroke-width="3"/>
+      <rect x="28" y="34" width="94" height="232" rx="6" fill="#2b1a12" opacity=".35" transform="translate(8 8)"/>
+      <rect x="28" y="34" width="94" height="232" rx="6" fill="url(#wood)"/>
+      <rect x="36" y="42" width="78" height="216" rx="3" fill="none" stroke="#f2b02e" stroke-width="2" opacity=".7"/>
+      <text x="75" y="102" text-anchor="middle" fill="#fbe9c6" font-family="Noto Serif TC,serif" font-weight="900" font-size="46">鷺</text>
+      <text x="75" y="160" text-anchor="middle" fill="#fbe9c6" font-family="Noto Serif TC,serif" font-weight="900" font-size="46">巷</text>
+      <text x="75" y="226" text-anchor="middle" fill="#f2b02e" font-family="Noto Serif TC,serif" font-weight="600" font-size="22">咖啡</text>
+    </g>
+
+    <!-- terrazzo floor -->
+    <rect y="400" width="1200" height="40" fill="url(#terrazzo)"/>
+    <rect y="396" width="1200" height="6" fill="#8b8277"/>
+  </svg>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>一間老屋，一台小烘豆機</h2>
+      <p class="lead">我們把巷子裡一棟六十年的老屋慢慢修好，留下原本的紅磚牆、磨石子地和鐵窗花。</p>
+      <p style="margin-top:18px">每週兩次在店裡自己烘豆，只烘小批量，讓每一支豆子都在最好喝的時候上桌。不趕翻桌，不限時，歡迎帶本書來坐坐。喜歡的豆子也可以買回家，我們幫你磨好。</p>
+      <p>週末會有手沖小教室，一次六個人，從認識豆子到沖出第一杯。</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>週二、週五</b><span>店內烘豆日</span></div>
+      <div class="fact"><b>24 席</b><span>一樓吧台、二樓閣樓</span></div>
+      <div class="fact"><b>不限時</b><span>有插座和 Wi-Fi</span></div>
+      <div class="fact"><b>可帶寵物</b><span>一樓座位區</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sig" id="signature">
+  <div class="wrap">
+    <h2>店裡最常被點的三杯</h2>
+    <p class="lead">第一次來不知道點什麼，從這裡開始不會錯。</p>
+    <div class="cards">
+      <article class="card">
+        <svg viewBox="0 0 72 88" aria-hidden="true"><path d="M10 26h52l-6 52q-2 8-20 8t-20-8z" fill="#fff" opacity=".95"/><rect x="10" y="40" width="52" height="34" fill="#c8874f" opacity=".9"/><path d="M10 40q26-10 52 0" fill="#f6e3c4"/><rect x="6" y="20" width="60" height="8" rx="3" fill="#fff"/></svg>
+        <div><h3>鷺巷黑糖拿鐵</h3><p>台灣黑糖熬成糖漿，配深焙義式濃縮。</p><p class="p">NT$150</p></div>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 72 88" aria-hidden="true"><path d="M20 14h32l-4 22H24z" fill="#fff" opacity=".9"/><path d="M14 44h44l-4 34q-2 8-18 8t-18-8z" fill="#fff" opacity=".95"/><path d="M18 52h36l-3 24q-2 4-15 4t-15-4z" fill="#8a4a24"/><path d="M36 36v10" stroke="#8a4a24" stroke-width="3"/></svg>
+        <div><h3>阿里山日曬手沖</h3><p>莓果、蜂蜜甜感，尾韻乾淨，適合冷一點喝。</p><p class="p">NT$220</p></div>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 72 88" aria-hidden="true"><path d="M14 18h44l-6 60q-1 8-16 8t-16-8z" fill="#fff" opacity=".35"/><path d="M17 40h38l-4 36q-1 6-15 6t-15-6z" fill="#3b2216"/><path d="M17 40h38l-1 10H18z" fill="#f2b02e"/><rect x="24" y="52" width="10" height="10" rx="2" fill="#fff" opacity=".6"/><rect x="38" y="60" width="9" height="9" rx="2" fill="#fff" opacity=".6"/><path d="M44 6l-6 44" stroke="#fff" stroke-width="3"/></svg>
+        <div><h3>冬瓜冰咖啡</h3><p>古早味冬瓜茶加冰滴咖啡，夏天限定。</p><p class="p">NT$140</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band menu" id="menu">
+  <div class="wrap">
+    <h2>菜單</h2>
+    <p class="lead">熱飲、冰飲同價。燕麥奶 +NT$20，加一份濃縮 +NT$30。</p>
+    <div class="grid">
+      <div>
+        <div class="cat">
+          <h3>義式咖啡 <small>Espresso</small></h3>
+          <div class="item"><b>美式咖啡</b><span class="pr">NT$90</span><em>深焙配方豆，可選淺焙</em></div>
+          <div class="item"><b>拿鐵</b><span class="pr">NT$130</span><em>鮮奶來自台南柳營牧場</em></div>
+          <div class="item"><b>卡布奇諾</b><span class="pr">NT$130</span><em>奶泡比較厚，咖啡味更明顯</em></div>
+          <div class="item"><b>鷺巷黑糖拿鐵<span class="tag">招牌</span></b><span class="pr">NT$150</span><em>自熬黑糖糖漿</em></div>
+          <div class="item"><b>西西里咖啡</b><span class="pr">NT$150</span><em>檸檬汁加濃縮，只有冰的</em></div>
+        </div>
+        <div class="cat">
+          <h3>手沖單品 <small>Pour-over</small></h3>
+          <div class="item"><b>阿里山日曬<span class="tag">招牌</span></b><span class="pr">NT$220</span><em>莓果、蜂蜜｜淺焙</em></div>
+          <div class="item"><b>衣索比亞 耶加雪菲</b><span class="pr">NT$200</span><em>柑橘、花香｜淺焙</em></div>
+          <div class="item"><b>哥倫比亞 慧蘭</b><span class="pr">NT$180</span><em>堅果、焦糖｜中焙</em></div>
+          <div class="item"><b>瓜地馬拉 安提瓜</b><span class="pr">NT$180</span><em>可可、黑糖｜中深焙</em></div>
+        </div>
+      </div>
+      <div>
+        <div class="cat">
+          <h3>不是咖啡 <small>Non-coffee</small></h3>
+          <div class="item"><b>冬瓜冰咖啡<span class="tag">夏季</span></b><span class="pr">NT$140</span><em>冬瓜茶加冰滴咖啡</em></div>
+          <div class="item"><b>東方美人茶</b><span class="pr">NT$160</span><em>新竹北埔茶園，一壺可回沖</em></div>
+          <div class="item"><b>可可歐蕾</b><span class="pr">NT$140</span><em>屏東可可，微苦不甜膩</em></div>
+          <div class="item"><b>季節果汁</b><span class="pr">NT$130</span><em>依市場水果每週更換</em></div>
+        </div>
+        <div class="cat">
+          <h3>甜點 <small>Dessert</small></h3>
+          <div class="item"><b>檸檬糖霜磅蛋糕</b><span class="pr">NT$110</span><em>每天早上烤，賣完為止</em></div>
+          <div class="item"><b>焦糖布丁</b><span class="pr">NT$90</span><em>老派硬布丁，苦甜焦糖</em></div>
+          <div class="item"><b>芝麻巴斯克乳酪</b><span class="pr">NT$140</span><em>黑芝麻醬拌入，口感綿密</em></div>
+          <div class="item"><b>司康兩入</b><span class="pr">NT$120</span><em>附奶油與自製果醬</em></div>
+        </div>
+        <div class="cat">
+          <h3>帶豆子回家</h3>
+          <div class="item"><b>本週烘焙豆 半磅</b><span class="pr">NT$380 起</span><em>可代磨，告訴我們你用什麼器具</em></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">低消一杯飲品。價格含稅，不收服務費。</p>
+  </div>
+</section>
+
+<section class="band visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>營業時間與位置</h2>
+      <table class="hours" aria-label="營業時間">
+        <tbody id="hours">
+          <tr data-d="1"><td>星期一</td><td>公休</td></tr>
+          <tr data-d="2"><td>星期二</td><td>09:00 – 18:00</td></tr>
+          <tr data-d="3"><td>星期三</td><td>09:00 – 18:00</td></tr>
+          <tr data-d="4"><td>星期四</td><td>09:00 – 18:00</td></tr>
+          <tr data-d="5"><td>星期五</td><td>09:00 – 18:00</td></tr>
+          <tr data-d="6"><td>星期六</td><td>08:30 – 19:00</td></tr>
+          <tr data-d="0"><td>星期日</td><td>08:30 – 19:00</td></tr>
+        </tbody>
+      </table>
+      <div class="addr">
+        <div><span class="k">地址</span><span>台南市中西區鷺鷥巷 12 號</span></div>
+        <div><span class="k">交通</span><span>赤崁樓步行約 6 分鐘；巷內不好停車，建議停在附近公有停車場</span></div>
+        <div><span class="k">訂位</span><span>平日不需訂位，週末 4 人以上請先私訊</span></div>
+      </div>
+    </div>
+    <div class="map" role="img" aria-label="地圖位置示意">
+      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="420" fill="none"/>
+        <g fill="none" stroke="#ffffff" stroke-linecap="round">
+          <path d="M-20 120L620 170" stroke-width="26"/>
+          <path d="M180 -20L240 440" stroke-width="22"/>
+          <path d="M420 -20L380 440" stroke-width="18"/>
+          <path d="M-20 320L620 290" stroke-width="16"/>
+          <path d="M240 230Q320 210 392 236" stroke-width="10"/>
+        </g>
+        <g fill="#cfdcd2" opacity=".8"><rect x="40" y="170" width="110" height="110" rx="8"/><rect x="270" y="40" width="110" height="90" rx="8"/><rect x="440" y="200" width="130" height="70" rx="8"/><rect x="260" y="320" width="100" height="80" rx="8"/></g>
+        <circle cx="318" cy="222" r="34" fill="#1f7a71" opacity=".18"/>
+        <path d="M318 222c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z" fill="#a33d2b"/>
+        <circle cx="318" cy="180" r="8" fill="#fff"/>
+      </svg>
+      <div class="cap"><b>鷺巷咖啡</b><span>正式上線時換成 Google 地圖</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>包場、外帶豆子、手沖教室</h2>
+      <p class="lead">最快的方式是 LINE 私訊，通常當天回覆。</p>
+    </div>
+    <div class="chans">
+      <div class="chan"><span>LINE 官方帳號</span><b>@egretlane</b></div>
+      <div class="chan"><span>Instagram</span><b>@egretlane.coffee</b></div>
+      <div class="chan"><span>電話</span><b class="nw">06-123-4567</b></div>
+      <div class="chan"><span>Email</span><b>hello@egretlane.example</b></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <div><b>鷺巷咖啡</b><br>台南市中西區鷺鷥巷 12 號 · 週一公休</div>
+    <div>作品集範例網站：店名、地址、電話與帳號皆為虛構。<br>© 2026 鷺巷咖啡</div>
+  </div>
+</footer>
+
+<script>
+{
+  const hours={0:[510,1140],1:null,2:[540,1080],3:[540,1080],4:[540,1080],5:[540,1080],6:[510,1140]};
+  const names=['日','一','二','三','四','五','六'];
+  try{
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    const get=t=>parts.find(p=>p.type===t).value;
+    const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+    const m=(parseInt(get('hour'),10)%24)*60+parseInt(get('minute'),10);
+    const row=document.querySelector('#hours tr[data-d="'+d+'"]');
+    if(row)row.classList.add('today');
+    const h=hours[d];
+    const fmt=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
+    const st=document.getElementById('status'),tx=document.getElementById('statusText');
+    if(h&&m>=h[0]&&m<h[1]){tx.textContent='營業中，今天開到 '+fmt(h[1]);}
+    else{
+      st.classList.add('closed');
+      let n=d,first=true,label='';
+      for(let i=0;i<7;i++){
+        const hh=hours[n];
+        if(hh&&(!first||m<hh[0])){label=(first?'今天':(i===1?'明天':'星期'+names[n]))+' '+fmt(hh[0])+' 開門';break;}
+        first=false;n=(n+1)%7;
+      }
+      tx.textContent='休息中，'+label;
+    }
+  }catch(e){}
+}
+</script>
+</body>
+</html>
